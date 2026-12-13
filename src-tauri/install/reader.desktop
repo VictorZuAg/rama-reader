@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name={{name}}
+Comment=Read a local Markdown, JSON or YAML document
+Exec={{exec}} -- %f
+Icon={{icon}}
+Terminal=false
+Categories={{categories}}
+MimeType=text/markdown;application/json;application/yaml;

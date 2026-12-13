@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-default-reader-status"
+description = "Enables the default_reader_status command without any pre-configured scope."
+commands.allow = ["default_reader_status"]
+
+[[permission]]
+identifier = "deny-default-reader-status"
+description = "Denies the default_reader_status command without any pre-configured scope."
+commands.deny = ["default_reader_status"]

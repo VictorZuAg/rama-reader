@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-set-default-reader"
+description = "Enables the set_default_reader command without any pre-configured scope."
+commands.allow = ["set_default_reader"]
+
+[[permission]]
+identifier = "deny-set-default-reader"
+description = "Denies the set_default_reader command without any pre-configured scope."
+commands.deny = ["set_default_reader"]

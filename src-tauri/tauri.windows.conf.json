@@ -1,0 +1,10 @@
+{
+  "bundle": {
+    "fileAssociations": [],
+    "targets": ["nsis"],
+    "windows": {
+      "webviewInstallMode": { "type": "offlineInstaller", "silent": true },
+      "nsis": { "installMode": "currentUser", "installerHooks": "install/markdown.nsh" }
+    }
+  }
+}

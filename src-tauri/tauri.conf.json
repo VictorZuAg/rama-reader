@@ -1,0 +1,67 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Rama Reader",
+  "version": "0.1.0",
+  "identifier": "org.universalmarkdown.reader",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [{
+      "label": "main",
+      "title": "Rama Reader",
+      "create": false,
+      "width": 1220,
+      "height": 850,
+      "minWidth": 420,
+      "minHeight": 460,
+      "center": true,
+      "devtools": false,
+      "allowLinkPreview": false,
+      "dragDropEnabled": true
+    }],
+    "security": {
+      "csp": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src ipc: http://ipc.localhost; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+      "devCsp": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' ipc: http://ipc.localhost ws://127.0.0.1:1420; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+      "capabilities": ["reader"]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "category": "Productivity",
+    "shortDescription": "Offline Markdown, JSON and YAML reader",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/128x128@2x.png", "icons/icon.icns", "icons/icon.ico"],
+    "fileAssociations": [{
+      "ext": ["md", "markdown"],
+      "name": "Markdown Document",
+      "contentTypes": ["net.daringfireball.markdown"],
+      "role": "Viewer",
+      "rank": "Alternate",
+      "mimeType": "text/markdown"
+    }, {
+      "ext": ["json"],
+      "name": "JSON Document",
+      "contentTypes": ["public.json"],
+      "role": "Viewer",
+      "rank": "Alternate",
+      "mimeType": "application/json"
+    }, {
+      "ext": ["yaml", "yml"],
+      "name": "YAML Document",
+      "contentTypes": ["public.yaml"],
+      "role": "Viewer",
+      "rank": "Alternate",
+      "mimeType": "application/yaml"
+    }],
+    "macOS": {
+      "minimumSystemVersion": "15.0"
+    },
+    "linux": {
+      "deb": { "desktopTemplate": "install/reader.desktop" },
+      "rpm": { "desktopTemplate": "install/reader.desktop" }
+    }
+  }
+}
