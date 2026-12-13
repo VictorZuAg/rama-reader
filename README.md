@@ -8,11 +8,11 @@ If you have an installer, follow the steps for your operating system. To build o
 
 ### macOS 15 or later
 
-1. [Download the universal macOS preview DMG](https://github.com/VictorZuAg/rama-reader/releases/download/v0.1.0/Rama-Reader-0.1.0-macos-universal.dmg) for Apple Silicon or Intel. Compare its SHA-256 with the [published checksum](https://github.com/VictorZuAg/rama-reader/releases/download/v0.1.0/SHA256SUMS-macos-universal.txt) and open the disk image.
+1. [Download the notarized universal macOS DMG](https://github.com/VictorZuAg/rama-reader/releases/download/v0.1.0/Rama-Reader-0.1.0-macos-universal-notarized.dmg) for Apple Silicon or Intel. Compare its SHA-256 with the [published checksum](https://github.com/VictorZuAg/rama-reader/releases/download/v0.1.0/SHA256SUMS-macos-universal-notarized.txt) and open the disk image.
 2. Drag **Rama Reader** into **Applications**, eject the disk image, and open the app from **Applications**.
 3. Choose your default file formats when prompted on first launch. To review or change your selections later, open  **Settings** at the bottom of the window.
 
-This preview lacks [Developer ID signing and notarization](https://v2.tauri.app/distribute/sign/macos/), so Gatekeeper may block it. The source build below remains available.
+The macOS download is signed with Developer ID and notarized by Apple. The notarization ticket is attached to the disk image.
 
 To build a universal DMG for Apple Silicon and Intel, run the following on a Mac with Xcode and its command-line tools.
 
