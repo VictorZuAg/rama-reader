@@ -8,7 +8,7 @@ If you have an installer, follow the steps for your operating system. To build o
 
 ### macOS 15 or later
 
-1. [Download the notarized universal macOS DMG](https://github.com/VictorZuAg/rama-reader/releases/download/v0.1.0/Rama-Reader-0.1.0-macos-universal-notarized.dmg) for Apple Silicon or Intel. Compare its SHA-256 with the [published checksum](https://github.com/VictorZuAg/rama-reader/releases/download/v0.1.0/SHA256SUMS-macos-universal-notarized.txt) and open the disk image.
+1. [Download the notarized universal macOS DMG](https://github.com/VictorZuAg/rama-reader/releases/download/v0.1.1/Rama-Reader-0.1.1-macos-universal-notarized.dmg) for Apple Silicon or Intel. Compare its SHA-256 with the [published checksum](https://github.com/VictorZuAg/rama-reader/releases/download/v0.1.1/SHA256SUMS-macos-universal-notarized.txt) and open the disk image.
 2. Drag **Rama Reader** into **Applications**, eject the disk image, and open the app from **Applications**.
 3. Choose your default file formats when prompted on first launch. To review or change your selections later, open  **Settings** at the bottom of the window.
 
@@ -26,7 +26,7 @@ The DMG appears in `src-tauri/target/universal-apple-darwin/release/bundle/dmg/`
 
 ### Windows 11 x64
 
-[Download the Windows x64 preview installer](https://github.com/VictorZuAg/rama-reader/releases/download/v0.1.0/Rama-Reader-0.1.0-windows-x64-setup.exe), compare its SHA-256 with the [published checksum](https://github.com/VictorZuAg/rama-reader/releases/download/v0.1.0/SHA256SUMS-windows-x64.txt), and follow the installation wizard. The preview installer is unsigned and bundles the offline WebView2 redistributable.
+[Download the Windows x64 preview installer](https://github.com/VictorZuAg/rama-reader/releases/download/v0.1.1/Rama-Reader-0.1.1-windows-x64-setup.exe), compare its SHA-256 with the [published checksum](https://github.com/VictorZuAg/rama-reader/releases/download/v0.1.1/SHA256SUMS-windows-x64.txt), and follow the installation wizard. The preview installer is unsigned and bundles the offline WebView2 redistributable.
 
 To build the [NSIS installer](https://v2.tauri.app/distribute/windows-installer/) on Windows, install Visual Studio Build Tools with **Desktop development with C++**, the Windows SDK, and WebView2.
 
@@ -39,10 +39,10 @@ The installer appears in `src-tauri/target/release/bundle/nsis/`. To set Rama Re
 
 ### Linux x64
 
-The [0.1.0 preview](https://github.com/VictorZuAg/rama-reader/releases/tag/v0.1.0) is available as a desktop package. Download the package for your distribution and verify its SHA-256 against the [checksums](https://github.com/VictorZuAg/rama-reader/releases/download/v0.1.0/SHA256SUMS-linux-x64.txt) before installing.
+The [0.1.1 preview](https://github.com/VictorZuAg/rama-reader/releases/tag/v0.1.1) is available as a desktop package. Download the package for your distribution and verify its SHA-256 against the [checksums](https://github.com/VictorZuAg/rama-reader/releases/download/v0.1.1/SHA256SUMS-linux-x64.txt) before installing.
 
-- **Debian and Ubuntu** — [download the DEB](https://github.com/VictorZuAg/rama-reader/releases/download/v0.1.0/Rama-Reader-0.1.0-linux-x64.deb) and run `sudo apt install ./Rama-Reader-0.1.0-linux-x64.deb` from the download directory.
-- **Fedora** — [download the RPM](https://github.com/VictorZuAg/rama-reader/releases/download/v0.1.0/Rama-Reader-0.1.0-linux-x64.rpm) and run `sudo dnf install ./Rama-Reader-0.1.0-linux-x64.rpm` from the download directory.
+- **Debian and Ubuntu** — [download the DEB](https://github.com/VictorZuAg/rama-reader/releases/download/v0.1.1/Rama-Reader-0.1.1-linux-x64.deb) and run `sudo apt install ./Rama-Reader-0.1.1-linux-x64.deb` from the download directory.
+- **Fedora** — [download the RPM](https://github.com/VictorZuAg/rama-reader/releases/download/v0.1.1/Rama-Reader-0.1.1-linux-x64.rpm) and run `sudo dnf install ./Rama-Reader-0.1.1-linux-x64.rpm` from the download directory.
 
 To build from source, build on the target distribution with WebKitGTK 4.1, GTK 3, and the [Tauri development packages for Linux](https://v2.tauri.app/start/prerequisites/#linux).
 
