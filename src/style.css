@@ -287,7 +287,8 @@ button.map-card:active { transform: none; }
 .architecture-wire { fill: none; stroke: var(--wire-color); stroke-width: 1.55px; stroke-linecap: round; opacity: .43; }
 .architecture-wire.wire-network { stroke-dasharray: 5 4; }
 .architecture-wire.wire-storage { stroke-dasharray: 2 4; }
-.architecture-wire.is-emphasized { stroke-width: 2px; opacity: .96; }
+.wire-selected { --wire-color: light-dark(#62006f, #ed9bff); }
+.architecture-wire.wire-selected { stroke-width: 2px; opacity: .9; marker-end: url(#architecture-arrow-selected); }
 .architecture-arrow { fill: var(--wire-color); }
 button.architecture-node {
   position: absolute; display: grid; grid-template-columns: 30px minmax(0, 1fr); align-items: center;

@@ -140,7 +140,7 @@ export function architectureView(model: Architecture, viewLine: (line: number) =
   svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
   svg.setAttribute('aria-hidden', 'true');
   const defs = document.createElementNS(SVG, 'defs');
-  for (const kind of ['flow', 'network', 'storage']) {
+  for (const kind of ['flow', 'network', 'storage', 'selected']) {
     const marker = document.createElementNS(SVG, 'marker');
     marker.id = `architecture-arrow-${kind}`;
     marker.setAttribute('viewBox', '0 0 8 8');
@@ -190,7 +190,7 @@ export function architectureView(model: Architecture, viewLine: (line: number) =
   function select(node: ArchitectureNode) {
     for (const [key, button] of buttons) button.setAttribute('aria-pressed', String(key === node.id));
     const connected = model.edges.filter(edge => edge.from === node.id || edge.to === node.id);
-    for (const [edge, wire] of wires) wire.classList.toggle('is-emphasized', connected.includes(edge));
+    for (const [edge, wire] of wires) wire.classList.toggle('wire-selected', connected.includes(edge));
     for (const edge of connected) svg.append(wires.get(edge)!);
     const selected = element('strong', '', node.title);
     const info = element('span', '', node.detail);
