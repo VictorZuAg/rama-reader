@@ -35,9 +35,14 @@ npm run tauri -- build --bundles nsis -- --locked
 
 The installer appears in `src-tauri/target/release/bundle/nsis/`. To set Rama Reader as the default, go to **Settings → Apps → Default apps** and choose it for each extension you want it to open.
 
-### Linux
+### Linux x64
 
-Build on the target distribution with WebKitGTK 4.1, GTK 3, and the [Tauri development packages for Linux](https://v2.tauri.app/start/prerequisites/#linux).
+The [0.1.0 preview](https://github.com/VictorZuAg/rama-reader/releases/tag/v0.1.0) is available as a desktop package. Download the package for your distribution and verify its SHA-256 against the [checksums](https://github.com/VictorZuAg/rama-reader/releases/download/v0.1.0/SHA256SUMS-linux-x64.txt) before installing.
+
+- **Debian and Ubuntu** — [download the DEB](https://github.com/VictorZuAg/rama-reader/releases/download/v0.1.0/Rama-Reader-0.1.0-linux-x64.deb) and run `sudo apt install ./Rama-Reader-0.1.0-linux-x64.deb` from the download directory.
+- **Fedora** — [download the RPM](https://github.com/VictorZuAg/rama-reader/releases/download/v0.1.0/Rama-Reader-0.1.0-linux-x64.rpm) and run `sudo dnf install ./Rama-Reader-0.1.0-linux-x64.rpm` from the download directory.
+
+To build from source, build on the target distribution with WebKitGTK 4.1, GTK 3, and the [Tauri development packages for Linux](https://v2.tauri.app/start/prerequisites/#linux).
 
 **Debian and Ubuntu**
 
