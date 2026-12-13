@@ -8,11 +8,11 @@ If you have an installer, follow the steps for your operating system. To build o
 
 ### macOS 15 or later
 
-1. Open `Rama-Reader-macOS-Apple-Silicon.dmg` on an Apple Silicon Mac.
+1. [Download the universal macOS preview DMG](https://github.com/VictorZuAg/rama-reader/releases/download/v0.1.0/Rama-Reader-0.1.0-macos-universal.dmg) for Apple Silicon or Intel. Compare its SHA-256 with the [published checksum](https://github.com/VictorZuAg/rama-reader/releases/download/v0.1.0/SHA256SUMS-macos-universal.txt) and open the disk image.
 2. Drag **Rama Reader** into **Applications**, eject the disk image, and open the app from **Applications**.
 3. Choose your default file formats when prompted on first launch. To review or change your selections later, open  **Settings** at the bottom of the window.
 
-The local DMG has an ad hoc signature. Public distribution still requires [Developer ID signing and notarization](https://v2.tauri.app/distribute/sign/macos/).
+This preview lacks [Developer ID signing and notarization](https://v2.tauri.app/distribute/sign/macos/), so Gatekeeper may block it. The source build below remains available.
 
 To build a universal DMG for Apple Silicon and Intel, run the following on a Mac with Xcode and its command-line tools.
 
