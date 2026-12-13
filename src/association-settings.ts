@@ -59,7 +59,7 @@ export function initAssociationSettings() {
       details.append(name, suffix);
       const state = document.createElement('span');
       state.className = 'association-status';
-      state.textContent = status.isDefault ? 'Ya es predeterminado' : !status.available ? 'No disponible' : '';
+      state.textContent = status.isDefault ? 'Already the default' : !status.available ? 'Unavailable' : '';
       row.append(checkbox, details, state);
       options.append(row);
       checkbox.addEventListener('change', () => {
@@ -76,8 +76,8 @@ export function initAssociationSettings() {
     if (dialog.open) return;
     settingsOpened = manual;
     feedback.textContent = statuses.some(status => status.isDefault)
-      ? 'Para elegir otra app para un formato ya asociado, usa Abrir con en Finder.' : '';
-    later.textContent = manual ? 'Cerrar' : 'Ahora no';
+      ? 'To switch an associated format to another app, use Open with in Finder.' : '';
+    later.textContent = manual ? 'Close' : 'Not now';
     loadOptions();
     dialog.showModal();
   }
@@ -92,7 +92,7 @@ export function initAssociationSettings() {
       if (dialog.open) loadOptions();
       if (auto && !seen && statuses.some(status => status.available && !status.isDefault)) showSettings(false);
     } catch {
-      if (dialog.open) feedback.textContent = 'No se pudieron consultar los formatos en macOS.';
+      if (dialog.open) feedback.textContent = 'Could not check default file formats on macOS.';
     }
   }
 
@@ -111,13 +111,13 @@ export function initAssociationSettings() {
     formats.disabled = true;
     later.disabled = true;
     accept.disabled = true;
-    feedback.textContent = 'Esperando a macOS…';
+    feedback.textContent = 'Waiting for macOS…';
     let applied = false;
     try {
       await invoke('set_default_reader', { formats: [...pending] });
       applied = true;
     } catch (error) {
-      feedback.textContent = typeof error === 'string' ? error : 'No se pudo aplicar la selección.';
+      feedback.textContent = typeof error === 'string' ? error : 'Could not apply the selection.';
     } finally {
       formats.disabled = false;
       later.disabled = false;
@@ -125,7 +125,7 @@ export function initAssociationSettings() {
       await refresh();
     }
     if (applied) feedback.textContent = pending.size
-      ? 'macOS aún no confirma todos los formatos elegidos.' : 'Selección aplicada.';
+      ? 'macOS has not confirmed all selected formats yet.' : 'Selection applied.';
   });
   window.addEventListener('focus', () => { if (!busy) void refresh(true); });
   void refresh(true);

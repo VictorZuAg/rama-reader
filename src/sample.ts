@@ -1,16 +1,16 @@
 export const sample = `
-<h1 id="guia-de-lectura">Guía de lectura</h1>
-<p>Rama Reader abre tus documentos Markdown directamente desde el explorador de archivos. Esta guía muestra cómo se ven los títulos, las listas, las tablas y el código en la vista de lectura.</p>
-<h2 id="abrir-un-documento">Abrir un documento</h2>
-<p>Selecciona <strong>Abrir archivo</strong> o arrastra un archivo <code>.md</code> o <code>.markdown</code> a la ventana. También puedes elegir el lector en el menú <strong>Abrir con</strong> del sistema.</p>
-<blockquote><p>El lector mantiene intacto tu archivo original. Si otro programa lo modifica, la vista se actualiza y conserva tu lugar cuando la sección sigue presente.</p></blockquote>
-<h2 id="orientarte-en-la-lectura">Orientarte en la lectura</h2>
-<p>Usa el índice para saltar a un encabezado. Ajusta el zoom y el tema en la barra superior, y usa <a href="#abrir-un-documento">Abrir un documento</a> para volver al comienzo de esta guía.</p>
-<table><thead><tr><th>Acción</th><th>Atajo</th></tr></thead><tbody><tr><td>Abrir archivo</td><td>⌘ / Ctrl + O</td></tr><tr><td>Aumentar zoom</td><td>⌘ / Ctrl + +</td></tr><tr><td>Restablecer zoom</td><td>⌘ / Ctrl + 0</td></tr></tbody></table>
-<h2 id="tablas-y-codigo">Tablas y código</h2>
-<p>Los bloques de código conservan sus espacios y saltos de línea. Las tablas anchas tienen su propio desplazamiento horizontal.</p>
+<h1 id="reading-guide">Reading guide</h1>
+<p>Rama Reader opens local Markdown documents directly from your file manager. This guide shows how headings, lists, tables, and code appear in the reading view.</p>
+<h2 id="open-a-document">Open a document</h2>
+<p>Choose <strong>Open file</strong> or drag an <code>.md</code> or <code>.markdown</code> file into the window. You can also select Rama Reader from your system's <strong>Open With</strong> menu.</p>
+<blockquote><p>Rama Reader leaves your original file intact. When another app saves changes, the reader reloads the document and keeps your place if the section is still there.</p></blockquote>
+<h2 id="navigate-a-document">Navigate a document</h2>
+<p>Use the table of contents to jump to a heading. Adjust zoom and appearance in the toolbar, or follow <a href="#open-a-document">Open a document</a> to return to the first section.</p>
+<table><thead><tr><th>Action</th><th>Shortcut</th></tr></thead><tbody><tr><td>Open file</td><td>⌘ / Ctrl + O</td></tr><tr><td>Zoom in</td><td>⌘ / Ctrl + +</td></tr><tr><td>Reset zoom</td><td>⌘ / Ctrl + 0</td></tr></tbody></table>
+<h2 id="tables-and-code">Tables and code</h2>
+<p>Code blocks preserve spaces and line breaks. Wide tables scroll horizontally in place.</p>
 <pre><code><span class="syntax-keyword">fn</span> main() {
-    println!(<span class="syntax-string">"Hola, Markdown"</span>);
+    println!(<span class="syntax-string">"Hello, Markdown"</span>);
 }</code></pre>
-<h2 id="recursos-locales">Recursos locales</h2>
-<p>El documento, las fuentes del lector y sus estilos están disponibles sin conexión. Solo se muestran las imágenes locales admitidas dentro de la carpeta del documento. Los enlaces web se abren en el navegador cuando confirmas la acción.</p>`;
+<h2 id="local-resources">Local resources</h2>
+<p>The document, fonts, and styles are available offline. Supported local images can be displayed from the document's folder. Web links open in your browser after you confirm.</p>`;

@@ -4,7 +4,7 @@
     "targets": ["nsis"],
     "windows": {
       "webviewInstallMode": { "type": "offlineInstaller", "silent": true },
-      "nsis": { "installMode": "currentUser", "installerHooks": "install/markdown.nsh" }
+      "nsis": { "languages": ["English"], "installMode": "currentUser", "installerHooks": "install/markdown.nsh" }
     }
   }
 }

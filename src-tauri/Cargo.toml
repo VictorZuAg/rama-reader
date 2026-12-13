@@ -3,6 +3,7 @@ name = "universal-markdown-reader"
 version = "0.1.0"
 description = "An offline Markdown document reader"
 edition = "2021"
+license = "MIT"
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }

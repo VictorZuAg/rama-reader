@@ -19,8 +19,8 @@ type Point = { x: number; y: number };
 type Route = { edge: ArchitectureEdge; side: 'direct' | 'top' | 'bottom'; lane: number };
 
 function wireKind(edge: ArchitectureEdge) {
-  if (edge.label === 'Pertenece a la red') return 'network';
-  if (edge.label === 'Monta') return 'storage';
+  if (edge.label === 'Joins network') return 'network';
+  if (edge.label === 'Mounts') return 'storage';
   return 'flow';
 }
 
@@ -87,17 +87,17 @@ export function architectureView(model: Architecture, viewLine: (line: number) =
   const host = element('section', 'architecture');
   const header = element('div', 'architecture-header');
   const heading = element('h2', '', model.type);
-  const summary = element('span', '', `${model.nodes.length} nodos · ${model.edges.length} conexiones`);
-  const fit = element('button', 'architecture-fit', 'Ajustar');
+  const summary = element('span', '', `${model.nodes.length} nodes · ${model.edges.length} connections`);
+  const fit = element('button', 'architecture-fit', 'Fit');
   const actions = element('div', 'architecture-actions');
   actions.append(summary, fit);
   header.append(heading, actions);
   const canvas = element('div', 'architecture-canvas');
   canvas.tabIndex = 0;
   canvas.setAttribute('role', 'region');
-  canvas.setAttribute('aria-label', `Diagrama de ${model.type}`);
+  canvas.setAttribute('aria-label', `${model.type} diagram`);
 
-  const core = new Set(model.nodes.filter(node => ['Job', 'Servicio'].includes(node.kind)).map(node => node.id));
+  const core = new Set(model.nodes.filter(node => ['Job', 'Service'].includes(node.kind)).map(node => node.id));
   const rank = new Map<string, number>();
   const pending = new Map([...core].map(key => [key, new Set<string>()]));
   for (const edge of model.edges) {
@@ -115,7 +115,7 @@ export function architectureView(model: Architecture, viewLine: (line: number) =
   const columns = new Map<number, number>();
   const points = new Map<string, { x: number; y: number }>();
   for (const node of model.nodes) {
-    const column = rank.get(node.id) ?? (core.has(node.id) ? last : ['Evento', 'Puerto'].includes(node.kind) ? 0 : last + (pending.size ? 1 : 0));
+    const column = rank.get(node.id) ?? (core.has(node.id) ? last : ['Event', 'Port'].includes(node.kind) ? 0 : last + (pending.size ? 1 : 0));
     const row = columns.get(column) ?? 0;
     points.set(node.id, { x: GAP + column * COLUMN, y: GAP + row * ROW });
     columns.set(column, row + 1);
@@ -197,7 +197,7 @@ export function architectureView(model: Architecture, viewLine: (line: number) =
     inspector.replaceChildren(selected, info);
     if (node.line) {
       const line = node.line;
-      const jump = element('button', '', `Ver línea ${line}`);
+      const jump = element('button', '', `Go to line ${line}`);
       jump.addEventListener('click', () => viewLine(line));
       inspector.append(jump);
     }
@@ -206,7 +206,7 @@ export function architectureView(model: Architecture, viewLine: (line: number) =
       const line = edge.line;
       if (line) {
         const relation = element('button', `architecture-relation wire-${wireKind(edge)}`, text);
-        relation.title = `Ver línea ${line}`;
+        relation.title = `Go to line ${line}`;
         relation.addEventListener('click', () => viewLine(line));
         inspector.append(relation);
       } else inspector.append(element('span', `architecture-relation wire-${wireKind(edge)}`, text));
@@ -239,6 +239,6 @@ export function architectureView(model: Architecture, viewLine: (line: number) =
   requestAnimationFrame(fitWidth);
   host.append(header, canvas, inspector);
   for (const note of model.notes) host.append(element('p', 'architecture-note', note));
-  if (pending.size) host.append(element('p', 'architecture-note', 'Algunas dependencias son cíclicas o superan la profundidad del diagrama.'));
+  if (pending.size) host.append(element('p', 'architecture-note', 'Some dependencies form cycles or exceed the diagram depth limit.'));
   return host;
 }

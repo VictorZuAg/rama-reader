@@ -14,7 +14,7 @@ use std::{
 use tauri::{AppHandle, Emitter};
 use url::Url;
 
-pub const UNAVAILABLE: &str = "No se pudo completar la operación. Intenta de nuevo.";
+pub const UNAVAILABLE: &str = "Could not complete the operation. Try again.";
 const CHANGE_DELAY: Duration = Duration::from_millis(125);
 const MAX_CHANGE_DELAY: Duration = Duration::from_millis(500);
 const FALLBACK_DELAY: Duration = Duration::from_secs(3);
@@ -203,7 +203,7 @@ impl Worker {
                     let Some((directory, name)) =
                         document.path.parent().zip(document.path.file_name())
                     else {
-                        self.report("No se pudo identificar el archivo seleccionado.".to_owned());
+                        self.report("Could not identify the selected file.".to_owned());
                         return;
                     };
                     // Reload through the same no-follow path used for linked files.
@@ -338,11 +338,11 @@ impl Worker {
                     || !url.username().is_empty()
                     || url.password().is_some()
                 {
-                    return Err("Este tipo de enlace está bloqueado.".to_owned());
+                    return Err("This type of link is blocked.".to_owned());
                 }
                 Ok(Navigation::External(url))
             }
-            Link::Blocked => Err("Este enlace queda fuera de los recursos permitidos.".to_owned()),
+            Link::Blocked => Err("This link points outside the permitted resources.".to_owned()),
             Link::Document(relative, anchor) => {
                 let directory = active
                     .path
@@ -402,7 +402,7 @@ impl Worker {
             .path
             .file_name()
             .map(|name| name.to_string_lossy().into_owned())
-            .unwrap_or_else(|| "Documento Markdown".to_owned());
+            .unwrap_or_else(|| "Markdown Document".to_owned());
         let view = View {
             title,
             session,

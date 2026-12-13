@@ -10,12 +10,12 @@ import nginx from './icons/architecture/nginx.svg?raw';
 import type { ArchitectureNode } from './yaml-architecture';
 
 const genericIcons = {
-  Servicio: box,
-  Red: network,
-  Volumen: drive,
-  Puerto: port,
+  Service: box,
+  Network: network,
+  Volume: drive,
+  Port: port,
   Job: workflow,
-  Evento: zap,
+  Event: zap,
 };
 
 const technologies = {

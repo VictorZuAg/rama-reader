@@ -71,7 +71,7 @@ function tokenClass(token: string) {
 function sourceView(text: string, format: string) {
   const pre = element('pre', 'json-source');
   pre.tabIndex = 0;
-  pre.setAttribute('aria-label', `Texto original ${format}`);
+  pre.setAttribute('aria-label', `Original ${format} text`);
   const code = element('code');
   if (format === 'YAML' || text.length > MAX_HIGHLIGHT_LENGTH) code.textContent = text;
   else {
@@ -109,7 +109,7 @@ function treeView(node: JsonNode, root: boolean, found?: Set<JsonNode>): HTMLEle
   const count = children.length;
   const braces = node.token === '{' ? ['{', '}'] : ['[', ']'];
   line.append(element('span', 'json-punctuation', braces.join(count ? '…' : '')));
-  if (count) line.append(element('span', 'json-count', count === 1 ? '1 elemento' : `${count} elementos`));
+  if (count) line.append(element('span', 'json-count', count === 1 ? '1 item' : `${count} items`));
   details.append(line);
   if (!count) return details;
 
@@ -144,21 +144,21 @@ export function renderJson(article: HTMLElement, data: JsonSource, preferences: 
   const controls = element('div', 'json-toolbar');
   const modes = element('div', 'json-modes');
   const architecture = format === 'YAML' && tree ? analyzeYaml(tree, filename) : undefined;
-  const architectureButton = element('button', undefined, 'Arquitectura');
+  const architectureButton = element('button', undefined, 'Architecture');
   if (architecture) modes.append(architectureButton);
-  const mapButton = element('button', undefined, 'Mapa');
-  const treeButton = element('button', undefined, 'Árbol');
-  const sourceButton = element('button', undefined, 'Texto');
+  const mapButton = element('button', undefined, 'Map');
+  const treeButton = element('button', undefined, 'Tree');
+  const sourceButton = element('button', undefined, 'Text');
   treeButton.disabled = !tree;
   mapButton.disabled = !tree;
   modes.setAttribute('role', 'group');
-  modes.setAttribute('aria-label', `Vista ${format}`);
+  modes.setAttribute('aria-label', `${format} view`);
   modes.append(mapButton, treeButton, sourceButton);
 
   const filter = element('input', 'json-search');
   filter.type = 'search';
-  filter.placeholder = 'Buscar clave o valor';
-  filter.setAttribute('aria-label', 'Buscar clave o valor');
+  filter.placeholder = 'Find a key or value';
+  filter.setAttribute('aria-label', 'Find a key or value');
   filter.value = preferences.query;
   const count = element('span', 'json-results');
   count.setAttribute('role', 'status');
@@ -167,8 +167,8 @@ export function renderJson(article: HTMLElement, data: JsonSource, preferences: 
 
   if (!tree) {
     const message = error
-      ? `${format} no válido · línea ${error.line}, columna ${error.column}. Se muestra el texto original.`
-      : 'Este archivo supera el límite de la vista estructurada. Se muestra el texto original.';
+      ? `Invalid ${format} at line ${error.line}, column ${error.column}. Showing the original text.`
+      : 'This file exceeds the structured view limit. Showing the original text.';
     article.append(element('p', 'json-notice', message));
   }
 
@@ -221,9 +221,9 @@ export function renderJson(article: HTMLElement, data: JsonSource, preferences: 
     const found = query ? new Set<JsonNode>() : undefined;
     if (found) {
       const total = matches(tree, query, found);
-      count.textContent = total === 1 ? '1 coincidencia' : `${total} coincidencias`;
+      count.textContent = total === 1 ? '1 match' : `${total} matches`;
       if (!total) {
-        body.replaceChildren(element('p', 'json-no-results', 'Sin coincidencias'));
+        body.replaceChildren(element('p', 'json-no-results', 'No matches'));
         return;
       }
     } else count.textContent = '';

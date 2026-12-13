@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,66 +7,66 @@
   <title>Rama Reader</title>
 </head>
 <body>
-  <a class="skip" href="#reader">Ir al documento</a>
+  <a class="skip" href="#reader">Skip to document</a>
   <header class="toolbar">
     <div class="brand"><span class="brand-icon" data-icon="book"></span><span class="brand-name">Rama <span>Reader</span></span></div>
     <div class="tools">
-      <button id="back" class="icon-button" title="Volver" aria-label="Volver" data-icon="back" hidden></button>
-      <button id="outline-toggle" class="icon-button" title="Índice" aria-label="Índice" aria-controls="outline" aria-expanded="false" data-icon="outline" disabled></button>
+      <button id="back" class="icon-button" title="Back" aria-label="Back" data-icon="back" hidden></button>
+      <button id="outline-toggle" class="icon-button" title="Table of contents" aria-label="Table of contents" aria-controls="outline" aria-expanded="false" data-icon="outline" disabled></button>
       <div class="zoom" aria-label="Zoom">
-        <button id="zoom-out" class="icon-button" aria-label="Reducir zoom" title="Reducir zoom" data-icon="minus" disabled></button>
-        <button id="zoom-reset" title="Restablecer zoom" aria-label="Restablecer zoom" disabled>100 %</button>
-        <button id="zoom-in" class="icon-button" aria-label="Aumentar zoom" title="Aumentar zoom" data-icon="plus" disabled></button>
+        <button id="zoom-out" class="icon-button" aria-label="Zoom out" title="Zoom out" data-icon="minus" disabled></button>
+        <button id="zoom-reset" title="Reset zoom" aria-label="Reset zoom" disabled>100 %</button>
+        <button id="zoom-in" class="icon-button" aria-label="Zoom in" title="Zoom in" data-icon="plus" disabled></button>
       </div>
-      <label class="appearance" title="Apariencia">
-        <span data-icon="sun"></span><span class="sr-only">Apariencia</span>
+      <label class="appearance" title="Appearance">
+        <span data-icon="sun"></span><span class="sr-only">Appearance</span>
         <select id="appearance">
-          <option value="system">Sistema</option><option value="light">Claro</option><option value="dark">Oscuro</option>
+          <option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option>
         </select>
       </label>
-      <button id="open" class="primary"><span data-icon="folder"></span><span>Abrir archivo</span></button>
+      <button id="open" class="primary"><span data-icon="folder"></span><span>Open file</span></button>
     </div>
   </header>
   <div class="workspace">
-    <nav id="outline" class="outline" aria-label="Índice del documento" hidden>
-      <div class="outline-header"><span data-icon="outline"></span><h2>Contenido</h2></div>
+    <nav id="outline" class="outline" aria-label="Table of contents" hidden>
+      <div class="outline-header"><span data-icon="outline"></span><h2>Contents</h2></div>
       <ol id="sections"></ol>
     </nav>
     <main id="reader" tabindex="-1">
       <section id="welcome" class="welcome">
         <div class="welcome-mark" aria-hidden="true"><span class="welcome-icon" data-icon="book"></span></div>
-        <h1>Abre un documento</h1>
-        <p>Elige un archivo Markdown, JSON o YAML, o arrástralo a esta ventana.</p>
-        <button id="welcome-open" class="primary"><span data-icon="folder"></span><span>Abrir archivo</span></button>
+        <h1>Open a document</h1>
+        <p>Choose a Markdown, JSON, or YAML file, or drop one into this window.</p>
+        <button id="welcome-open" class="primary"><span data-icon="folder"></span><span>Open file</span></button>
       </section>
       <div class="notice" id="notice" role="status" hidden>
         <p id="message"></p>
-        <button id="reload" type="button" hidden>Volver a cargar</button>
-        <button id="dismiss" class="icon-button" aria-label="Cerrar aviso" data-icon="close"></button>
+        <button id="reload" type="button" hidden>Reload</button>
+        <button id="dismiss" class="icon-button" aria-label="Dismiss message" data-icon="close"></button>
       </div>
       <div id="sheet" class="sheet" hidden>
         <div class="document-bar"><span data-icon="file"></span><span id="filename"></span></div>
-        <article id="document" aria-label="Documento"></article>
+        <article id="document" aria-label="Document"></article>
       </div>
     </main>
   </div>
   <footer class="status-bar">
-    <button id="default-open" type="button" hidden>Configuración</button>
-    <div id="position" hidden><span>Lectura</span><progress id="progress" max="100" value="0" aria-label="Progreso de lectura"></progress><span id="progress-text">0 %</span></div>
+    <button id="default-open" type="button" hidden>Settings</button>
+    <div id="position" hidden><span>Reading</span><progress id="progress" max="100" value="0" aria-label="Reading progress"></progress><span id="progress-text">0 %</span></div>
   </footer>
   <dialog id="default-prompt" class="association-dialog" aria-labelledby="default-heading">
     <header>
-      <h2 id="default-heading">Formatos predeterminados</h2>
-      <p>Elige qué archivos se abrirán en Rama con un doble clic.</p>
+      <h2 id="default-heading">Default file formats</h2>
+      <p>Choose which file types open in Rama Reader when you double-click them.</p>
     </header>
     <fieldset id="default-formats">
-      <legend class="sr-only">Formatos compatibles</legend>
+      <legend class="sr-only">Supported formats</legend>
       <div id="default-options"></div>
     </fieldset>
     <p id="default-feedback" class="association-feedback" role="status"></p>
     <footer>
-      <button id="default-later" type="button">Ahora no</button>
-      <button id="default-accept" class="primary" type="button" disabled>Aplicar selección</button>
+      <button id="default-later" type="button">Not now</button>
+      <button id="default-accept" class="primary" type="button" disabled>Apply selection</button>
     </footer>
   </dialog>
   <script type="module" src="/src/main.ts"></script>

@@ -10,7 +10,7 @@ If you have an installer, follow the steps for your operating system. To build o
 
 1. Open `Rama-Reader-macOS-Apple-Silicon.dmg` on an Apple Silicon Mac.
 2. Drag **Rama Reader** into **Applications**, eject the disk image, and open the app from **Applications**.
-3. Choose your default file formats when prompted on first launch. To review or change your selections later, open **Configuración** (Settings) at the bottom of the window.
+3. Choose your default file formats when prompted on first launch. To review or change your selections later, open  **Settings** at the bottom of the window.
 
 The local DMG has an ad hoc signature. Public distribution still requires [Developer ID signing and notarization](https://v2.tauri.app/distribute/sign/macos/).
 
@@ -92,4 +92,4 @@ See the [validation results](docs/VALIDATION.md), [product scope](PRODUCT.md), [
 
 ## License and release status
 
-The project is in development. The license for Rama Reader's own code is pending. MIT is the proposed license. See [third-party notices](public/notices) for bundled components. Public distribution also requires a complete inventory of native dependencies, signing where applicable, and installer validation.
+The project is in development. Rama Reader’s own code is licensed under the [MIT License](LICENSE). See [third-party notices](public/notices) for bundled components. Public distribution also requires a complete inventory of native dependencies, signing where applicable, and installer validation.

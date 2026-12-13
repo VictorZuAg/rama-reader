@@ -303,8 +303,8 @@ button.architecture-node {
 .architecture-icon svg { width: 17px; height: 17px; }
 .architecture-icon[data-icon-kind="postgres"] { --ink-icon: light-dark(#336791, #89bcdf); }
 .architecture-icon[data-icon-kind="redis"] { --ink-icon: light-dark(#b51d29, #ff8e93); }
-.architecture-icon[data-icon-kind="nginx"], .architecture-icon[data-icon-kind="Red"] { --ink-icon: light-dark(#08766d, #79d6c9); }
-.architecture-icon[data-icon-kind="Volumen"] { --ink-icon: light-dark(#9b5a20, #eeb47a); }
+.architecture-icon[data-icon-kind="nginx"], .architecture-icon[data-icon-kind="Network"] { --ink-icon: light-dark(#08766d, #79d6c9); }
+.architecture-icon[data-icon-kind="Volume"] { --ink-icon: light-dark(#9b5a20, #eeb47a); }
 .architecture-icon[data-icon-kind="postgres"] svg,
 .architecture-icon[data-icon-kind="redis"] svg,
 .architecture-icon[data-icon-kind="nginx"] svg { fill: currentColor; }

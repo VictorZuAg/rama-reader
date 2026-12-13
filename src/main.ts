@@ -79,7 +79,7 @@ async function run<T>(command: string, payload?: Record<string, unknown>): Promi
   try {
     return await invoke<T>(command, payload);
   } catch (error) {
-    const message = typeof error === 'string' ? error : 'No se pudo completar la acción.';
+    const message = typeof error === 'string' ? error : 'Could not complete the action.';
     showNotice(message);
   }
 }
@@ -96,7 +96,7 @@ function focusHeading(heading: HTMLElement, moveFocus: boolean) {
 function jump(anchor: string, moveFocus = true) {
   const target = headings.find((heading) => heading.id === anchor);
   if (target) focusHeading(target, moveFocus);
-  else showNotice('No se encontró esa sección del documento.');
+  else showNotice('That section could not be found.');
 }
 
 function updateOutline() {
@@ -115,7 +115,7 @@ function buildOutline() {
     const link = document.createElement('a');
     item.dataset.depth = String(Math.min(3, Number(heading.tagName[1]) - firstLevel));
     link.href = '#' + encodeURIComponent(heading.id);
-    link.textContent = heading.textContent || 'Sección sin título';
+    link.textContent = heading.textContent || 'Untitled section';
     link.addEventListener('click', (event) => {
       event.preventDefault();
       if (narrow.matches) {
@@ -169,7 +169,7 @@ function replaceDocument(html: string) {
     if (node instanceof HTMLImageElement && !node.hasAttribute('src')) {
       const fallback = document.createElement('span');
       fallback.className = 'image-fallback';
-      fallback.textContent = node.alt || 'Imagen no disponible';
+      fallback.textContent = node.alt || 'Image unavailable';
       node.replaceWith(fallback);
     }
     if (node.tagName === 'TABLE' || node.tagName === 'PRE') {
@@ -177,7 +177,7 @@ function replaceDocument(html: string) {
       scroller.className = 'wide-content';
       scroller.tabIndex = 0;
       scroller.setAttribute('role', 'region');
-      scroller.setAttribute('aria-label', node.tagName === 'TABLE' ? 'Tabla desplazable' : 'Código desplazable');
+      scroller.setAttribute('aria-label', node.tagName === 'TABLE' ? 'Scrollable table' : 'Scrollable code');
       node.before(scroller);
       scroller.append(node);
     }
@@ -224,7 +224,7 @@ function render(snapshot: Snapshot) {
   } else replaceDocument(next?.html ?? '');
   if (next && !article.hasChildNodes()) {
     const empty = document.createElement('p');
-    empty.textContent = 'Este documento está vacío.';
+    empty.textContent = 'This document is empty.';
     article.append(empty);
   }
   buildOutline();
@@ -288,7 +288,7 @@ function scheduleProgress() {
 
 function openFile() {
   if (native) void run('choose_file');
-  else showNotice('La apertura de archivos está disponible en la aplicación de escritorio.');
+  else showNotice('Open local files in the desktop app.');
 }
 
 async function sync() {
@@ -379,5 +379,5 @@ if (native) {
   initAssociationSettings();
   void listen('reader-state', () => void sync()).then(sync).catch(() => void sync());
 } else {
-  render({ document: { session: 1, revision: 1, title: 'Guía de lectura.md', html: sample, canGoBack: false }, error: null });
+  render({ document: { session: 1, revision: 1, title: 'Reading guide.md', html: sample, canGoBack: false }, error: null });
 }

@@ -12,7 +12,7 @@ Rama Reader is a desktop reader for Windows, macOS (Apple Silicon and Intel), an
 
 ## Reading flows
 
-The empty state offers a file picker and a drop target. Opening a file displays it directly. Select a table of contents entry to jump to its section. A Markdown link can open another document, and Back restores the previous one. Reloading preserves position when the structure allows it. Errors appear near the document or the action that opened it. The current app interface is in Spanish.
+The empty state offers a file picker and a drop target. Opening a file displays it directly. Select a table of contents entry to jump to its section. A Markdown link can open another document, and Back restores the previous one. Reloading preserves position when the structure allows it. Errors appear near the document or the action that opened it.
 
 ## Architecture
 

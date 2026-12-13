@@ -39,21 +39,21 @@ export function createJsonMap(root: JsonNode, format: string) {
   const toolbar = el('div', 'map-tools');
   const selectedPath = el('input', 'map-path');
   selectedPath.readOnly = true;
-  selectedPath.setAttribute('aria-label', `Ruta ${format} seleccionada`);
+  selectedPath.setAttribute('aria-label', `Selected ${format} path`);
   selectedPath.value = '$';
   selectedPath.addEventListener('focus', () => selectedPath.select());
   const out = el('button', 'map-control', '−');
-  out.setAttribute('aria-label', 'Alejar mapa');
+  out.setAttribute('aria-label', 'Zoom out on map');
   const plus = el('button', 'map-control', '+');
-  plus.setAttribute('aria-label', 'Acercar mapa');
+  plus.setAttribute('aria-label', 'Zoom in on map');
   const fit = el('button', 'map-control', 'Ajustar');
   const level = el('output', 'map-level', '100 %');
-  level.setAttribute('aria-label', 'Escala del mapa');
+  level.setAttribute('aria-label', 'Map scale');
   toolbar.append(selectedPath, out, level, plus, fit);
   const viewport = el('div', 'map-viewport');
   viewport.tabIndex = 0;
   viewport.setAttribute('role', 'region');
-  viewport.setAttribute('aria-label', `Mapa ${format} desplazable`);
+  viewport.setAttribute('aria-label', `Scrollable ${format} map`);
   const extent = el('div', 'map-extent');
   const plane = el('div', 'map-plane');
   extent.append(plane);
@@ -154,9 +154,9 @@ export function createJsonMap(root: JsonNode, format: string) {
     for (const card of cards) {
       const { node, more } = card;
       const button = el('button', 'map-card');
-      const key = more ? 'Mostrar más' : node.label ?? 'Raíz';
-      const summary = more ? `${more} elementos restantes`
-        : node.children ? `${node.token === '[' ? 'Lista' : 'Objeto'} · ${node.children.length}`
+      const key = more ? 'Show more' : node.label ?? 'Root';
+      const summary = more ? `${more} items remaining`
+        : node.children ? `${node.token === '[' ? 'Array' : 'Object'} · ${node.children.length}`
           : node.token;
       button.type = 'button';
       button.style.left = `${card.x}px`;
@@ -192,7 +192,7 @@ export function createJsonMap(root: JsonNode, format: string) {
     plane.style.height = `${height}px`;
     applyScale(zoom);
     status.textContent = clipped
-      ? `Mapa limitado a ${MAX_CARDS} nodos visibles. Pliega ramas o usa la búsqueda para ver otras.`
+      ? `The map shows up to ${MAX_CARDS} nodes. Collapse branches or search to see more.`
       : '';
     focusTarget?.focus({ preventScroll: true });
   }

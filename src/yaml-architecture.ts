@@ -1,6 +1,6 @@
 import type { JsonNode } from './json-map';
 
-type Kind = 'Servicio' | 'Red' | 'Volumen' | 'Puerto' | 'Job' | 'Evento';
+type Kind = 'Service' | 'Network' | 'Volume' | 'Port' | 'Job' | 'Event';
 
 export interface ArchitectureNode {
   id: string;
@@ -47,13 +47,13 @@ function model(type: Architecture['type']) {
     const key = id(kind, name);
     if (nodes.size < 100 || nodes.has(key)) {
       if (!nodes.has(key)) nodes.set(key, { id: key, title: name, detail, kind, line, image });
-    } else notes.add('Vista limitada a 100 nodos. Consulta el árbol para ver el resto.');
+    } else notes.add('The diagram shows up to 100 nodes. Open Tree to see the rest.');
     return key;
   }
   function link(from: string, to: string, label: string, line?: number) {
     if (!nodes.has(from) || !nodes.has(to)) return;
     if (edges.length < 200) edges.push({ from, to, label, line });
-    else notes.add('Vista limitada a 200 conexiones.');
+    else notes.add('The diagram shows up to 200 connections.');
   }
   return { add, link, notes, output: () => ({ type, nodes: [...nodes.values()], edges, notes: [...notes] }) };
 }
@@ -67,21 +67,21 @@ function compose(root: JsonNode, services: JsonNode[]) {
     if (service.label === null) continue;
     const image = scalar(get(service, 'image'));
     const build = get(service, 'build');
-    graph.add('Servicio', service.label, image ?? scalar(build) ?? scalar(get(build, 'context')) ?? 'Servicio declarado', service.line, image);
+    graph.add('Service', service.label, image ?? scalar(build) ?? scalar(get(build, 'context')) ?? 'Declared service', service.line, image);
   }
   for (const service of services) {
     if (service.label === null) continue;
-    const serviceId = id('Servicio', service.label);
+    const serviceId = id('Service', service.label);
     for (const entry of namedList(get(service, 'depends_on'))) {
-      graph.link(id('Servicio', entry.name), serviceId, 'Orden de arranque', entry.line);
-      if (!serviceNames.has(entry.name)) graph.notes.add('Hay dependencias a servicios sin declarar.');
+      graph.link(id('Service', entry.name), serviceId, 'Startup order', entry.line);
+      if (!serviceNames.has(entry.name)) graph.notes.add('Some dependencies reference undeclared services.');
     }
     const networks = get(service, 'networks');
     const members = networks ? namedList(networks) : get(service, 'network_mode') ? [] : [{ name: 'default', line: undefined }];
     for (const entry of members) {
       const declared = namedNetworks.get(entry.name);
-      const network = graph.add('Red', entry.name, declared ? 'Red declarada' : entry.name === 'default' ? 'Red implícita' : 'Referencia sin resolver', declared?.line);
-      graph.link(serviceId, network, 'Pertenece a la red', entry.line ?? service.line);
+      const network = graph.add('Network', entry.name, declared ? 'Declared network' : entry.name === 'default' ? 'Implicit network' : 'Unresolved reference', declared?.line);
+      graph.link(serviceId, network, 'Joins network', entry.line ?? service.line);
     }
     for (const port of items(get(service, 'ports'))) {
       const published = scalar(get(port, 'published'));
@@ -89,49 +89,49 @@ function compose(root: JsonNode, services: JsonNode[]) {
       const host = scalar(get(port, 'host_ip'));
       const detail = scalar(port) ?? [host, published, target].filter(Boolean).join(':');
       if (!detail || detail.startsWith('*')) continue;
-      const portId = graph.add('Puerto', `${service.label} · ${detail}`, 'Publicación en el host', port.line);
-      graph.link(portId, serviceId, 'Publica puerto', port.line);
+      const portId = graph.add('Port', `${service.label} · ${detail}`, 'Published on host', port.line);
+      graph.link(portId, serviceId, 'Publishes port', port.line);
     }
     for (const volume of items(get(service, 'volumes'))) {
       const value = scalar(volume);
       const source = scalar(get(volume, 'source')) ?? (value?.includes(':') ? value.split(':')[0] : undefined);
       if (!source || source.startsWith('*')) continue;
       const declared = namedVolumes.get(source);
-      const volumeId = graph.add('Volumen', source, declared ? 'Volumen declarado' : 'Origen del montaje', declared?.line ?? volume.line);
-      graph.link(serviceId, volumeId, 'Monta', volume.line);
+      const volumeId = graph.add('Volume', source, declared ? 'Declared volume' : 'Mount source', declared?.line ?? volume.line);
+      graph.link(serviceId, volumeId, 'Mounts', volume.line);
     }
-    if (get(service, 'profiles')) graph.notes.add('Los perfiles se muestran en el archivo original. El diagrama incluye todos los servicios declarados.');
-    if (get(service, 'extends') || get(service, 'network_mode')) graph.notes.add('Hay opciones de red o herencia que requieren revisar el archivo original.');
+    if (get(service, 'profiles')) graph.notes.add('The source lists the profiles. The diagram shows every declared service.');
+    if (get(service, 'extends') || get(service, 'network_mode')) graph.notes.add('See the source for network and inheritance options.');
   }
-  if (get(root, 'include')) graph.notes.add('Los archivos incluidos quedan fuera de esta vista.');
-  graph.notes.add('Vista estática de un archivo. Las variables y los alias quedan sin resolver.');
+  if (get(root, 'include')) graph.notes.add('The diagram omits included files.');
+  graph.notes.add('This diagram covers one file and leaves variables and aliases unresolved.');
   return graph.output();
 }
 
 function workflow(jobs: JsonNode[], events: JsonNode) {
   const graph = model('GitHub Actions');
   const jobNames = new Set(jobs.map(job => job.label));
-  const triggers = namedList(events).map(entry => graph.add('Evento', entry.name, 'Disparador declarado', entry.line));
+  const triggers = namedList(events).map(entry => graph.add('Event', entry.name, 'Declared trigger', entry.line));
   for (const job of jobs) {
     if (job.label === null) continue;
     const runner = scalar(get(job, 'runs-on')) ?? namedList(get(job, 'runs-on')).map(item => item.name).join(', ');
     const call = scalar(get(job, 'uses'));
     const name = scalar(get(job, 'name'));
-    graph.add('Job', job.label, call ? `Workflow reutilizable · ${call}` : [name, runner].filter(Boolean).join(' · ') || 'Job declarado', job.line);
+    graph.add('Job', job.label, call ? `Reusable workflow · ${call}` : [name, runner].filter(Boolean).join(' · ') || 'Declared job', job.line);
   }
   for (const job of jobs) {
     if (job.label === null) continue;
     const jobId = id('Job', job.label);
     const needs = namedList(get(job, 'needs'));
     if (!get(job, 'needs') || (get(job, 'needs')?.token === '[' && !needs.length)) {
-      for (const trigger of triggers) graph.link(trigger, jobId, 'Inicia workflow', job.line);
+      for (const trigger of triggers) graph.link(trigger, jobId, 'Starts workflow', job.line);
     }
     for (const entry of needs) {
       graph.link(id('Job', entry.name), jobId, 'needs', entry.line);
-      if (!jobNames.has(entry.name)) graph.notes.add('Hay dependencias a jobs sin declarar.');
+      if (!jobNames.has(entry.name)) graph.notes.add('Some dependencies reference undeclared jobs.');
     }
   }
-  graph.notes.add('Dependencias declaradas. Las condiciones, matrices y workflows reutilizables quedan sin evaluar.');
+  graph.notes.add('The diagram shows declared dependencies. Conditions, matrices, and reusable workflows are left unevaluated.');
   return graph.output();
 }
 

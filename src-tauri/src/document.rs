@@ -54,19 +54,19 @@ pub enum Link {
 
 pub fn load_document(path: &Path) -> Result<Document, String> {
     if !is_supported(path) {
-        return Err("Elige un archivo Markdown, JSON o YAML.".into());
+        return Err("Choose a Markdown, JSON, or YAML file.".into());
     }
 
     let canonical_path = fs::canonicalize(path).map_err(document_error)?;
     if !is_supported(&canonical_path) || data_format(path) != data_format(&canonical_path) {
-        return Err("El archivo de destino debe tener el mismo formato.".to_owned());
+        return Err("The target file must have the same format.".to_owned());
     }
     let directory = canonical_path
         .parent()
-        .ok_or("El archivo no tiene un directorio válido.")?;
+        .ok_or("The file does not have a valid parent directory.")?;
     let name = canonical_path
         .file_name()
-        .ok_or("El archivo no tiene un nombre válido.")?;
+        .ok_or("The file does not have a valid name.")?;
     let file = open_beneath(directory, Path::new(name)).map_err(document_error)?;
 
     render_document(file, canonical_path)
@@ -75,7 +75,7 @@ pub fn load_document(path: &Path) -> Result<Document, String> {
 /// Only resolves a link beneath the document that authorized it.
 pub fn load_linked_document(directory: &Path, relative: &Path) -> Result<Document, String> {
     if !is_supported(relative) {
-        return Err("El enlace debe apuntar a un archivo Markdown, JSON o YAML.".into());
+        return Err("The link must point to a Markdown, JSON, or YAML file.".into());
     }
 
     let file = open_beneath(directory, relative).map_err(document_error)?;
@@ -108,12 +108,10 @@ fn data_format(path: &Path) -> Option<&'static str> {
 
 fn document_error(error: io::Error) -> String {
     match error.kind() {
-        io::ErrorKind::NotFound => "El archivo ya no está disponible.",
-        io::ErrorKind::PermissionDenied => "El lector no tiene acceso a este archivo.",
-        io::ErrorKind::InvalidData => {
-            "El archivo no es regular o supera el tamaño admitido (4 MiB)."
-        }
-        _ => "No se pudo leer el archivo.",
+        io::ErrorKind::NotFound => "The file is no longer available.",
+        io::ErrorKind::PermissionDenied => "Rama Reader cannot access this file.",
+        io::ErrorKind::InvalidData => "This reader supports regular files up to 4 MiB.",
+        _ => "Could not read the file.",
     }
     .into()
 }
@@ -136,8 +134,8 @@ fn read_bounded(file: File, limit: usize) -> io::Result<Vec<u8>> {
 fn render_document(file: File, path: PathBuf) -> Result<Document, String> {
     let bytes = read_bounded(file, MAX_DOCUMENT_BYTES).map_err(document_error)?;
     let document_bytes = bytes.strip_prefix(&[0xef, 0xbb, 0xbf]).unwrap_or(&bytes);
-    let text = std::str::from_utf8(document_bytes)
-        .map_err(|_| "El archivo debe estar codificado en UTF-8.")?;
+    let text =
+        std::str::from_utf8(document_bytes).map_err(|_| "The file must be encoded as UTF-8.")?;
     if let Some(format) = data_format(&path) {
         let error = (format == "json")
             .then(|| serde_json::from_str::<serde::de::IgnoredAny>(text))
@@ -159,7 +157,7 @@ fn render_document(file: File, path: PathBuf) -> Result<Document, String> {
     }
     let directory = path
         .parent()
-        .ok_or("El archivo no tiene un directorio válido.")?;
+        .ok_or("The file does not have a valid parent directory.")?;
     let (html, links) = render_markdown(text, directory)?;
     Ok(Document {
         html,
@@ -179,7 +177,7 @@ fn render_markdown(text: &str, directory: &Path) -> Result<(String, Vec<Link>), 
         .take(MAX_EVENTS + 1)
         .collect();
     if events.len() > MAX_EVENTS {
-        return Err("El documento contiene demasiados elementos para abrirlo.".into());
+        return Err("The document contains too many elements to open.".into());
     }
 
     let mut state = RenderState {
@@ -299,7 +297,7 @@ impl RenderState<'_> {
         target: &str,
     ) -> Result<Event<'a>, String> {
         if self.links.len() >= MAX_REFERENCES {
-            return Err("El documento contiene demasiados enlaces.".into());
+            return Err("The document contains too many links.".into());
         }
 
         let index = self.links.len();
@@ -342,10 +340,10 @@ impl RenderState<'_> {
         } else {
             markup.push_str("<span class=\"image-unavailable\">");
             if label.is_empty() {
-                markup.push_str("Imagen no disponible");
+                markup.push_str("Image unavailable");
             } else {
                 escape(label, &mut markup);
-                markup.push_str(" (imagen no disponible)");
+                markup.push_str(" (image unavailable)");
             }
             markup.push_str("</span>");
         }

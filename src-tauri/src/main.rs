@@ -32,9 +32,9 @@ fn choose_file(app: AppHandle, reader: State<'_, Reader>) {
     let mut dialog = app
         .dialog()
         .file()
-        .set_title("Abrir documento")
+        .set_title("Open document")
         .add_filter(
-            "Documentos",
+            "Documents",
             &[
                 "md", "markdown", "json", "yaml", "yml", "MD", "MARKDOWN", "JSON", "YAML", "YML",
             ],
@@ -92,11 +92,11 @@ fn confirm_external(app: &AppHandle, session: u32, revision: u32, url: Url) {
     let host = url.host_str().unwrap_or_default();
     let mut dialog = app
         .dialog()
-        .message(format!("¿Abrir {host} en tu navegador?"))
-        .title("Enlace externo")
+        .message(format!("Open {host} in your browser?"))
+        .title("External link")
         .buttons(MessageDialogButtons::OkCancelCustom(
-            "Abrir".to_owned(),
-            "Cancelar".to_owned(),
+            "Open".to_owned(),
+            "Cancel".to_owned(),
         ));
     if let Some(window) = app.get_webview_window("main") {
         dialog = dialog.parent(&window);

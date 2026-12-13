@@ -10,7 +10,7 @@ use objc2_foundation::{NSBundle, NSString};
 use objc2_uniform_type_identifiers::UTType;
 
 #[cfg(target_os = "macos")]
-const UNAVAILABLE: &str = "No se pudo consultar la asociación de archivos.";
+const UNAVAILABLE: &str = "Could not check file associations.";
 
 #[cfg(target_os = "macos")]
 const BUNDLE_ID: &str = "org.universalmarkdown.reader";
@@ -160,10 +160,10 @@ pub async fn set_default_reader(
     {
         use std::sync::atomic::Ordering;
         if formats.is_empty() || formats.len() > ReaderFormat::ALL.len() {
-            return Err("Elige al menos un formato compatible.".to_owned());
+            return Err("Choose at least one supported format.".to_owned());
         }
         if reader.dialog_open.swap(true, Ordering::AcqRel) {
-            return Err("Hay otra confirmación abierta.".to_owned());
+            return Err("Another confirmation is already open.".to_owned());
         }
         let result = request_default(&app, formats).await;
         reader.dialog_open.store(false, Ordering::Release);
@@ -173,7 +173,7 @@ pub async fn set_default_reader(
     #[cfg(not(target_os = "macos"))]
     {
         let _ = (app, reader, formats);
-        Err("Configura tus aplicaciones predeterminadas desde el sistema.".to_owned())
+        Err("Choose your default apps in system settings.".to_owned())
     }
 }
 
@@ -214,7 +214,7 @@ async fn request_default(app: &AppHandle, formats: Vec<ReaderFormat>) -> Result<
                 let result = if error.is_null() {
                     Ok(())
                 } else {
-                    Err("macOS no confirmó todas las opciones seleccionadas.".to_owned())
+                    Err("macOS did not confirm all selected formats.".to_owned())
                 };
                 let _ = send.send(result);
             });
