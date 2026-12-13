@@ -26,7 +26,9 @@ The DMG appears in `src-tauri/target/universal-apple-darwin/release/bundle/dmg/`
 
 ### Windows 11 x64
 
-Open the `*-setup.exe` installer and follow the wizard. To build it on Windows, install Visual Studio Build Tools with **Desktop development with C++**, the Windows SDK, and WebView2. The [NSIS installer](https://v2.tauri.app/distribute/windows-installer/) is configured to bundle the offline WebView2 redistributable.
+[Download the Windows x64 preview installer](https://github.com/VictorZuAg/rama-reader/releases/download/v0.1.0/Rama-Reader-0.1.0-windows-x64-setup.exe), compare its SHA-256 with the [published checksum](https://github.com/VictorZuAg/rama-reader/releases/download/v0.1.0/SHA256SUMS-windows-x64.txt), and follow the installation wizard. The preview installer is unsigned and bundles the offline WebView2 redistributable.
+
+To build the [NSIS installer](https://v2.tauri.app/distribute/windows-installer/) on Windows, install Visual Studio Build Tools with **Desktop development with C++**, the Windows SDK, and WebView2.
 
 ```powershell
 npm ci
