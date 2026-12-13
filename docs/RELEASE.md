@@ -31,3 +31,21 @@ Use UTF-8 documents with and without a BOM, including one over the 4 MiB limit. 
 ## Release decision
 
 Build an inventory and third-party notices from lockfiles and bundled assets. Review production and development dependencies with `npm audit` and Cargo Deny or `cargo audit`, and record any exceptions. Collect build, security, accessibility, and installer results for the matrix. Record download and installation sizes, startup time, memory, and reload performance. Ship source, instructions, a license, a changelog, signed artifacts where applicable, and hashes. Enable private vulnerability reporting and obtain the founder's authorization before making a public release.
+
+## Release candidates and package managers
+
+Run **Release packages** from the Actions tab on the commit to test. Download the three artifacts and collect their installers and checksum files in one directory. Builds from this workflow are candidates for testing. The workflow does not publish a release or configure production signing.
+
+Verify the SHA-256 files in the download directory with `shasum -a 256 -c SHA256SUMS-<platform>.txt` on macOS or `sha256sum -c SHA256SUMS-<platform>.txt` on Linux. Use `Get-FileHash -Algorithm SHA256` on Windows and compare the output with the corresponding entry.
+
+Before publishing, sign and notarize the universal DMG, sign the Windows installer, and run the acceptance checks above. Keep the filenames produced by the collection script, and refresh their checksums after signing. Attach these exact files to the public `v<version>` release so that the channel definitions can reuse them.
+
+Generate channel metadata from the final signed packages. Run the following command from the repository root after `npm ci`, replacing the repository with the public release host.
+
+```sh
+node scripts/generate-channel-metadata.mjs OWNER/REPO /path/to/packages /path/to/channel-metadata
+```
+
+- **Homebrew** — place the generated `Casks/rama-reader.rb` in the public `VictorZuAg/homebrew-tap` repository. Verify installation and removal using `brew install --cask VictorZuAg/tap/rama-reader` and `brew uninstall --cask rama-reader`. [Homebrew tap guide](https://docs.brew.sh/How-to-Create-and-Maintain-a-Tap)
+- **WinGet** — validate the generated `winget/<version>` folder with `winget validate --manifest <folder>`. Test installation and removal with the local manifest on a Windows test machine, then submit it to the community catalog. After acceptance, verify `winget install --id VictorZuAg.RamaReader --exact`. [Microsoft submission guide](https://learn.microsoft.com/en-us/windows/package-manager/package/)
+- **Linux** — download the matching `.deb` or `.rpm` from the release, check its checksum, and install it with `sudo apt install ./<file>.deb` or `sudo dnf install ./<file>.rpm`. Check dependencies, desktop integration, file associations, and removal in both target distributions.
