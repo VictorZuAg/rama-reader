@@ -61,7 +61,7 @@ jobs:
         shell: bash
         run: |
           bundle=src-tauri/target/universal-apple-darwin/release/bundle
-          lipo -verify_arch arm64 x86_64 "$bundle/macos/Rama Reader.app/Contents/MacOS/universal-markdown-reader"
+          lipo "$bundle/macos/Rama Reader.app/Contents/MacOS/universal-markdown-reader" -verify_arch arm64 x86_64
           hdiutil verify "$bundle"/dmg/*.dmg
       - name: Collect installers and SHA-256 checksums
         run: node scripts/collect-package.mjs ${{ matrix.platform }}
