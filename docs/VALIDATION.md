@@ -1,27 +1,27 @@
-# Validación de la compilación local
+# Local build validation
 
-11 de diciembre de 2026 · 0.1.0 · macOS 26.6.2 Apple Silicon.
+December 11, 2026 · 0.1.0 · macOS 26.6.2 on Apple Silicon
 
-| Comprobación | Evidencia |
+| Check | Evidence |
 | --- | --- |
-| TypeScript y Vite | `npm run build` completado. En Chrome se probaron índice y foco, zoom, tema, aviso de apertura, diseño compacto a 420 px y que el prototipo solicita solo recursos locales. |
-| Rust | Compilación nativa, siete pruebas y Clippy estricto completos en Apple Silicon. Las pruebas cubren rutas Unicode, HTML documental, links opacos, rutas fuera de alcance, symlinks y archivos especiales, formato, imágenes malformadas y orígenes de navegación. |
-| macOS en ejecución | Apertura de un `.md` en frío mediante LaunchServices, apertura por CLI de un `.markdown` con la app activa, navegación relativa y regreso, y recarga al reemplazar un archivo mediante renombrado. Los cambios se observaron en el árbol de accesibilidad del WebView nativo. |
-| Lectura offline | El bundle extraído del ZIP abrió la guía por CLI al ejecutarse en un perfil temporal que deniega conexiones de red salientes al proceso. |
-| Windows x64 | Los tests del módulo documental se comprobaron con `cargo check --tests --target x86_64-pc-windows-gnu`, sin ejecutarlos. El WebView, el instalador y la asociación se deben probar en Windows. |
-| Linux ARM64 | La compilación de pruebas en Debian 13 con WebKitGTK llegó al crate GTK, cuyo compilador recibió SIGKILL dentro del contenedor limitado a 2 GiB. La prueba no llegó al binario. La máquina quedó con menos de 350 MiB libres y no permite otra instalación de dependencias para reintentar ahora. |
-| Asociación macOS | `NSWorkspace.urlsForApplications(toOpen:)` reconoció ambos archivos de prueba. El bundle registra ambas extensiones como Viewer. La prueba conservó los predeterminados del sistema. |
-| Bundle universal | `lipo -archs` confirmó ARM64 y x86_64. Se abrió un `.markdown` con el ejecutable x86_64 mediante Rosetta. La prueba en hardware Intel y el paquete con Developer ID/notarización siguen pendientes. |
-| Auditoría | Revisión separada del núcleo y del adaptador nativo. Se corrigieron el arranque temprano en macOS, la recarga sin seguir enlaces simbólicos, la cobertura de CSP para fuentes locales y los límites de imágenes y encabezados. npm no reportó avisos. OSV consultó 460 entradas del lockfile Rust y devolvió cuatro avisos informativos de dependencias transitivas sin mantenimiento. |
+| TypeScript and Vite | `npm run build` passed. Chrome checks covered the table of contents, focus, zoom, themes, the open prompt, the layout at 420 px, and local-only resource requests. |
+| Rust | The native build, seven tests, and strict Clippy passed on Apple Silicon. Tests covered Unicode paths, raw document HTML, opaque links, out-of-scope paths, symlinks and special files, formatting, malformed images, and navigation origins. |
+| macOS runtime | LaunchServices cold-opened an `.md` file. The CLI opened a `.markdown` file in the running app. The native WebView accessibility tree reflected relative navigation, back navigation, and reload after file replacement by rename. |
+| Offline reading | The app extracted from the ZIP opened the guide via the CLI in a temporary profile that denied outbound connections from the process. |
+| x64 Windows | The document module's tests were type-checked with `cargo check --tests --target x86_64-pc-windows-gnu`. Running the tests and checking the WebView, installer, and associations on Windows are pending. |
+| ARM64 Linux | The Debian 13 build with WebKitGTK reached GTK before the compiler received SIGKILL in the 2 GiB container. The build ended before producing a binary. At the time, the host had under 350 MiB available for another attempt. |
+| macOS associations | `NSWorkspace.urlsForApplications(toOpen:)` recognized both Markdown samples. The bundle registers both extensions as Viewer. The test preserved the existing defaults. |
+| Universal macOS bundle | `lipo -archs` confirmed ARM64 and x86_64. The x86_64 executable opened a `.markdown` file through Rosetta. Tests on Intel hardware and Developer ID signing and notarization are pending. |
+| Audit | Separate reviews covered the core and native adapter. Fixes covered early macOS startup, reload without following symlinks, CSP for local fonts, and image and heading limits. npm reported zero advisories. OSV checked 460 Rust lockfile entries and returned four informational advisories for unmaintained transitive dependencies. |
 
-El ZIP universal es una compilación local con firma ad hoc y frontend empaquetado, sin Developer ID ni notarización. SHA-256: `891bcf72e8b8c9df3c7fb5878bf8464e414bad5e8f03a6a3c08e59f67e7ede06`.
+The universal ZIP is a local build with an ad hoc signature and bundled frontend. Its SHA-256 is `891bcf72e8b8c9df3c7fb5878bf8464e414bad5e8f03a6a3c08e59f67e7ede06`.
 
-Avisos informativos para revisar antes de publicación. [chrono](https://rustsec.org/advisories/RUSTSEC-2026-0543.html) · [zbus_names](https://rustsec.org/advisories/RUSTSEC-2026-0371.html) · [zvariant](https://rustsec.org/advisories/RUSTSEC-2026-0370.html) · [zvariant_derive](https://rustsec.org/advisories/RUSTSEC-2026-0372.html)
+Review these informational advisories before release. [chrono](https://rustsec.org/advisories/RUSTSEC-2026-0543.html) · [zbus_names](https://rustsec.org/advisories/RUSTSEC-2026-0371.html) · [zvariant](https://rustsec.org/advisories/RUSTSEC-2026-0370.html) · [zvariant_derive](https://rustsec.org/advisories/RUSTSEC-2026-0372.html)
 
-La aceptación de distribución requiere elegir un visor predeterminado en perfiles limpios y probar el doble clic en ambas extensiones por SO, así como ejecutar los recorridos de accesibilidad, arrastre, instalación y desinstalación. El [plan de distribución](RELEASE.md) conserva esos pasos y los requisitos de firma.
+Release acceptance includes choosing default apps in clean profiles and testing double-click, accessibility, drag and drop, installation, and uninstallation on each OS. See the [distribution guide](RELEASE.md).
 
-## Diseño editorial
+## Reader layout
 
-Se comprobó la vista en Chrome a 1280 y 420 px, con documentos y sin ellos, y en temas claro y oscuro. Pasaron las interacciones del prototipo para índice, foco, zoom, avisos y cambio de tema. Se verificaron el contraste de texto y controles principales y el ancho de la barra compacta con la acción Volver activa.
+Chrome checks covered 1280 px and 420 px widths, open and empty states, and light and dark themes. Table of contents, focus, zoom, messages, and theme controls passed. Primary text and control contrast and the compact toolbar with Back visible were checked.
 
-El ZIP editorial conserva el binario universal y la firma local ad hoc. SHA-256: `d3a3bbdb562cf13e7ffef663ecabaa08ad4ce6f4889fbf4d7dc68a249d76b89c`.
+The ZIP for this layout revision contains the universal executable with a local ad hoc signature. Its SHA-256 is `d3a3bbdb562cf13e7ffef663ecabaa08ad4ce6f4889fbf4d7dc68a249d76b89c`.

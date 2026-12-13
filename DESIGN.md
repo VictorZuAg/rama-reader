@@ -1,12 +1,12 @@
-# Diseño del lector
+# Reader design
 
-El contenido ocupa una superficie blanca con bordes suaves sobre un fondo gris. El nombre del archivo queda en la cabecera del documento. La barra principal agrupa apertura, índice, zoom y apariencia. El índice es opcional y empieza cerrado para dar espacio a la lectura.
+The document sits on a white surface with soft edges over a gray background. Its filename appears in the header. The main toolbar groups open, contents, zoom, and appearance controls. The contents panel starts closed to leave room for reading.
 
-- Fondo `#f4f5f7`, superficie `#ffffff`, texto `#171a21` y azul de acción `#2351c7`. El tema oscuro usa superficies azul grisáceo y un acento azul claro.
-- Instrument Sans en títulos, cuerpo y controles. Monoespaciada del sistema para código. Las fuentes se empaquetan localmente.
-- Contenido alineado a la izquierda dentro de una columna de lectura. Tablas y código anchos desplazan su propio contenedor. El pie conserva el progreso y el acceso a la asociación cuando está disponible.
-- Los controles tienen nombre accesible y foco visible. En ventanas estrechas, el índice se superpone a la vista y se cierra al elegir una sección o pulsar Escape.
+- The light palette uses `#f4f5f7` for the background, `#ffffff` for the surface, `#171a21` for text, and `#2351c7` for actions. Dark mode uses blue-gray surfaces and a light blue accent.
+- Instrument Sans is used for headings, body text, and controls. Code uses the system monospace font. Fonts are bundled locally.
+- Content aligns to the left within a reading column. Wide tables and code blocks scroll in their own containers. The footer shows reading progress and offers access to file associations where available.
+- Controls have accessible names and visible focus indicators. In narrow windows, the contents panel overlays the document and closes when the reader selects a section or presses Escape.
 
-La vista Arquitectura distribuye las conexiones en entradas separadas. Las dependencias usan un trazo continuo, la red uno discontinuo y el almacenamiento uno punteado. Al elegir un nodo, sus conexiones se resaltan manteniendo el estilo de cada relación.
+The architecture view routes edges to separate attachment points. Dependencies are solid, network connections are dashed, and storage connections are dotted. Selecting a node highlights its connections while preserving their line styles.
 
-Los nodos de Arquitectura llevan un icono de tipo. Los servicios con una referencia reconocida de las imágenes oficiales de PostgreSQL, Redis o Nginx muestran su marca empaquetada localmente. Los nombres de servicio y los tipos siguen visibles junto al icono.
+Architecture nodes have icons for their types. Services that reference recognized official PostgreSQL, Redis, or Nginx images display locally bundled brand icons. Service names and types remain visible alongside the icons.

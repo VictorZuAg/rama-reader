@@ -1,5 +1,5 @@
-# Contribuir
+# Contributing
 
-Para preparar un cambio, sigue el entorno del [README](README.md). Usa Rustfmt, Clippy, TypeScript estricto y los lockfiles del repositorio. Añade una prueba junto a la lógica si el cambio corrige una regresión que las pruebas existentes no cubren. Los cambios de asociaciones y de lectura de archivos requieren pruebas sobre el sistema operativo afectado.
+Follow the development setup in the [README](README.md). Use Rustfmt, Clippy, strict TypeScript, and the repository lockfiles. Add a focused test when fixing a regression that existing tests miss. Test changes to file associations and file reading on the affected operating system.
 
-Al reportar un error, indica versión, sistema, arquitectura y pasos para reproducirlo con un ejemplo que puedas compartir. Consulta [SECURITY.md](SECURITY.md) para vulnerabilidades y [la guía de distribución](docs/RELEASE.md) para verificar un paquete.
+When reporting a bug, include the version, operating system, architecture, steps to reproduce, and a sample you can share. See the [security policy](SECURITY.md) for vulnerabilities and the [distribution guide](docs/RELEASE.md) for package verification.

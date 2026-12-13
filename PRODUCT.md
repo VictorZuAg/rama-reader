@@ -1,23 +1,23 @@
-# Rama Reader
+# Rama Reader product scope
 
-El fundador aprobó construir un lector propio para Windows, macOS (Apple Silicon e Intel) y Linux. Cualquier persona debería poder abrir un Markdown local desde el explorador de archivos, sin preparar una biblioteca, iniciar sesión o conectarse a internet. El documento se conserva intacto.
+Rama Reader is a desktop reader for Windows, macOS (Apple Silicon and Intel), and Linux. Users can open local Markdown directly from their file manager without setting up a library, signing in, or connecting to the internet. Files remain intact.
 
 ## MVP
 
-- Un documento visible. Apertura por asociación de ambas extensiones, CLI, selector y arrastre. El sistema operativo permite al usuario elegir su aplicación predeterminada.
-- Markdown común y extensiones GFM, tablas, listas de tareas, recursos raster locales dentro del directorio autorizado, anclas y enlaces. Código legible con resaltado local acotado.
-- Recarga automática con conservación del contexto, navegación de regreso, índice, zoom, tema y lectura por teclado.
-- Lectura offline, recursos remotos bloqueados, límites y permisos mínimos. Los enlaces web se delegan por acción explícita.
-- Mermaid, ecuaciones, edición, impresión, pestañas y exportación quedan fuera de esta versión inicial.
+- Display one open document. Support both Markdown extensions through file associations, the command line, a file picker, and drag and drop. Leave the choice of default app to the user.
+- Render common Markdown and selected GFM features, including tables, task lists, anchors, links, and raster images under the permitted directory. Apply basic local syntax highlighting to code.
+- Preserve reading context on reload and support back navigation, a table of contents, zoom, themes, and keyboard reading.
+- Read offline, block remote resources, enforce limits, and minimize permissions. Open web links in the system browser after an explicit action.
+- Mermaid rendering, equations, editing, printing, tabs, and export are outside the initial scope.
 
-## Flujos
+## Reading flows
 
-La aplicación sin archivo ofrece un selector y un destino de arrastre. Una apertura presenta el documento directamente. Desde el índice se salta a una sección. Un enlace Markdown abre el destino; Volver recupera el documento previo. Una recarga conserva la posición siempre que se mantenga la estructura. Los errores se muestran junto al documento o a la acción de apertura. La interfaz inicial está en español, una decisión reversible.
+The empty state offers a file picker and a drop target. Opening a file displays it directly. Select a table of contents entry to jump to its section. A Markdown link can open another document, and Back restores the previous one. Reloading preserves position when the structure allows it. Errors appear near the document or the action that opened it. The current app interface is in Spanish.
 
-## Candidato técnico
+## Architecture
 
-Rust y Tauri 2, TypeScript estricto sin framework y Vite. El núcleo es responsable de lectura, políticas, Markdown y recarga. El WebView local presenta los resultados. El prototipo de navegador usa una guía empacada como muestra.
+Rama Reader uses Rust and Tauri 2 with strict TypeScript, no JavaScript framework, and Vite. The Rust core handles reading, access policies, Markdown, and reloading. A local WebView displays the results. The browser prototype ships with a sample guide.
 
-## Formatos estructurados
+## Structured formats
 
-JSON, YAML y YML se abren en Mapa, Árbol y Texto. El lector conserva los valores originales y detecta errores de sintaxis. Las referencias YAML se muestran sin expandir.
+JSON and YAML have map, tree, and text views. The reader preserves original values and identifies syntax errors. YAML aliases appear as references. Recognized Docker Compose and GitHub Actions files also get an architecture view.
