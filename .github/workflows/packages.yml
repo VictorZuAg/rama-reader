@@ -1,0 +1,73 @@
+name: Release packages
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/packages.yml
+      - scripts/collect-package.mjs
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Package · ${{ matrix.platform }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-universal
+            os: macos-15
+            bundle: dmg
+          - platform: windows-x64
+            os: windows-2025
+            bundle: nsis
+          - platform: linux-x64
+            os: ubuntu-24.04
+            bundle: deb,rpm
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@53b83947a5a98c8d113130e565377fae1a50d02f # v6.3.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Install Linux packaging dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libwebkit2gtk-4.1-dev libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev rpm
+      - name: Add macOS architectures
+        if: runner.os == 'macOS'
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+      - run: npm ci
+      - name: Build installers
+        shell: bash
+        env:
+          BUNDLES: ${{ matrix.bundle }}
+        run: |
+          args=(--ci --bundles "$BUNDLES")
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            args+=(--target universal-apple-darwin)
+          fi
+          npm run tauri -- build "${args[@]}" -- --locked
+      - name: Verify the macOS disk image and executable architectures
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          bundle=src-tauri/target/universal-apple-darwin/release/bundle
+          lipo -verify_arch arm64 x86_64 "$bundle/macos/Rama Reader.app/Contents/MacOS/universal-markdown-reader"
+          hdiutil verify "$bundle"/dmg/*.dmg
+      - name: Collect installers and SHA-256 checksums
+        run: node scripts/collect-package.mjs ${{ matrix.platform }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: rama-reader-${{ matrix.platform }}
+          path: release-packages/
+          if-no-files-found: error
+          compression-level: 0
